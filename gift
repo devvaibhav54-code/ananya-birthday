@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Ananya 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 3em;
+      margin-top: 50px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff5fa2, 0 0 30px #ff5fa2; }
+      to   { text-shadow: 0 0 20px #fff, 0 0 30px #ff85a1, 0 0 40px #ff85a1; }
+    }
+    .message {
+      margin: 20px auto;
+      font-size: 1.3em;
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 20px;
+      width: 70%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .slideshow {
+      position: relative;
+      max-width: 600px;
+      margin: 40px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+    .slides {
+      display: none;
+      width: 100%;
+      border-radius: 20px;
+    }
+    .active {
+      display: block;
+    }
+    .slideshow button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.3);
+      border: none;
+      color: white;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 20px;
+      border-radius: 50%;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: #ff85a1;
+      border-radius: 50% 50% 50% 50%;
+      animation: float 8s infinite;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      width: 2px;
+      height: 50px;
+      background: #fff;
+      top: 80px;
+      left: 29px;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-500px) rotate(10deg); }
+      100% { transform: translateY(-1000px) rotate(-10deg); }
+    }
+    canvas#confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; margin-top: 30px; }
+      .message { width: 90%; font-size: 1em; }
+      .slideshow { max-width: 90%; }
+      .balloon { width: 40px; height: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <audio autoplay loop>
+    <source src="birthday_song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <canvas id="confetti"></canvas>
+
+  <h1>🎂 Happy Birthday Ananya 🎂</h1>
+  <div class="message">
+    💖 Wishing you a day as beautiful as you are, Ananya.<br>
+    You make the world brighter just by being in it.<br>
+    Happiest birthday, my love! 🎉✨
+  </div>
+
+  <div class="slideshow">
+    <img class="slides active" src="photo1.jpg" alt="Ananya Photo 1">
+    <img class="slides" src="photo2.jpg" alt="Ananya Photo 2">
+    <img class="slides" src="photo3.jpg" alt="Ananya Photo 3">
+    <button class="prev" onclick="plusSlides(-1)">❮</button>
+    <button class="next" onclick="plusSlides(1)">❯</button>
+  </div>
+
+  <div class="balloon" style="left:10%; animation-delay: 0s;"></div>
+  <div class="balloon" style="left:30%; background:#ffdde1; animation-delay: 2s;"></div>
+  <div class="balloon" style="left:50%; background:#ffc1cc; animation-delay: 4s;"></div>
+  <div class="balloon" style="left:70%; background:#ff5fa2; animation-delay: 6s;"></div>
+  <div class="balloon" style="left:90%; background:#ff99ac; animation-delay: 1s;"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    const canvas = document.getElementById('confetti');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const myConfetti = confetti.create(canvas, { resize: true });
+    myConfetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slides');
+
+    function showSlides(n) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === n) slide.classList.add('active');
+      });
+    }
+
+    function plusSlides(n) {
+      slideIndex += n;
+      if (slideIndex >= slides.length) slideIndex = 0;
+      if (slideIndex < 0) slideIndex = slides.length - 1;
+      showSlides(slideIndex);
+    }
+
+    setInterval(() => {
+      plusSlides(1);
+    }, 4000);
+  </script>
+</body>
+</html>
